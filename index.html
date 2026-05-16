@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nilam Das – Mehendi Artist</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  /* ====== CORE STYLES ====== */
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --maroon: #6B1A2A; --deep: #3D0B15; --gold: #C9913A; --gold-light: #E8C07A;
+    --cream: #FAF4EC; --warm-white: #FFF9F2; --text-dark: #2A1008;
+    --text-mid: #5C3020; --text-muted: #9C7060; --border: rgba(201,145,58,0.25);
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Josefin Sans', sans-serif; background: var(--warm-white); color: var(--text-dark); overflow-x: hidden; }
+
+  /* ====== NAVBAR ====== */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 4rem; background: rgba(255,249,242,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: var(--maroon); letter-spacing: 0.1em; text-decoration: none; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; transition: 0.3s; }
+  .nav-links a { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-mid); text-decoration: none; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--gold); }
+  .hamburger { display: none; cursor: pointer; font-size: 1.5rem; color: var(--maroon); }
+
+  /* ====== HERO ====== */
+  .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; background: var(--deep); overflow: hidden; padding: 6rem 2rem 4rem; }
+  .hero-pattern { position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 20%, rgba(201,145,58,0.08) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(107,26,42,0.3) 0%, transparent 50%); }
+  .hero-mandala { position: absolute; right: -5%; top: 50%; transform: translateY(-50%); width: 55vw; max-width: 650px; opacity: 0.07; }
+  .hero-content { position: relative; z-index: 2; text-align: center; max-width: 700px; }
+  .hero-tag { display: inline-block; font-size: 0.65rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; border: 1px solid rgba(201,145,58,0.4); padding: 0.4rem 1.2rem; border-radius: 2px; }
+  .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(3.5rem, 8vw, 6rem); font-weight: 300; line-height: 1.1; color: var(--cream); letter-spacing: 0.02em; margin-bottom: 0.5rem; }
+  .hero h1 em { font-style: italic; color: var(--gold-light); }
+  .hero-sub { font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(250,244,236,0.5); margin-bottom: 2.5rem; }
+  .hero-divider { width: 60px; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); margin: 0 auto 2.5rem; }
+  .hero-desc { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 300; font-style: italic; color: rgba(250,244,236,0.7); line-height: 1.9; margin-bottom: 3rem; }
+  .btn-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { font-family: 'Josefin Sans', sans-serif; font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; padding: 0.9rem 2.2rem; background: var(--gold); color: var(--deep); border: none; cursor: pointer; text-decoration: none; transition: all 0.3s; }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline { font-family: 'Josefin Sans', sans-serif; font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; padding: 0.9rem 2.2rem; background: transparent; color: var(--cream); border: 1px solid rgba(250,244,236,0.3); cursor: pointer; text-decoration: none; transition: all 0.3s; }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ====== SECTIONS ====== */
+  section { padding: 6rem 4rem; }
+  .section-tag { font-size: 0.65rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 0.8rem; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 400; color: var(--maroon); line-height: 1.2; margin-bottom: 1.5rem; }
+
+  /* ====== ABOUT ====== */
+  #about { background: var(--cream); display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; max-width: 1200px; margin: 0 auto; border-radius: 0; }
+  .about-visual { position: relative; }
+  .about-frame { width: 100%; aspect-ratio: 3/4; background: linear-gradient(135deg, var(--maroon) 0%, var(--deep) 100%); border-radius: 2px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .about-frame::before { content: ''; position: absolute; inset: 16px; border: 1px solid rgba(201,145,58,0.4); }
+  .about-frame svg { opacity: 0.15; width: 70%; }
+  .about-badge { position: absolute; bottom: -1.5rem; right: -1.5rem; background: var(--gold); color: var(--deep); padding: 1.2rem 1.5rem; font-family: 'Cormorant Garamond', serif; text-align: center; }
+  .about-badge span { display: block; font-size: 2rem; font-weight: 600; }
+  .about-badge small { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; }
+  .about-text { padding-right: 1rem; }
+  .about-text p { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; line-height: 1.9; color: var(--text-mid); margin-bottom: 1.2rem; }
+  .about-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; color: var(--maroon); display: block; }
+  .stat-label { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); }
+
+  /* ====== GALLERY ====== */
+  #gallery { background: var(--warm-white); text-align: center; }
+  #gallery .inner { max-width: 1200px; margin: 0 auto; }
+  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .gallery-item { background: var(--deep); border-radius: 4px; overflow: hidden; position: relative; cursor: pointer; transition: transform 0.4s; box-shadow: 0 5px 15px rgba(0,0,0,0.05); display: flex; flex-direction: column; }
+  .gallery-item:hover { transform: translateY(-5px); }
+  
+  .gallery-thumb { width: 100%; aspect-ratio: 1; position: relative; overflow: hidden; background: var(--maroon); display: flex; align-items: center; justify-content: center; text-align: center; padding: 1rem; }
+  .gallery-thumb img { width: 100%; height: 100%; object-fit: cover; opacity: 0.95; transition: 0.4s; position: absolute; top: 0; left: 0; z-index: 2; }
+  .gallery-item:hover .gallery-thumb img { transform: scale(1.08); opacity: 1; }
+  .fallback-text { font-family: 'Cormorant Garamond', serif; color: var(--gold-light); font-size: 1.2rem; z-index: 1; border: 1px dashed var(--gold); padding: 1rem; width: 90%; height: 90%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  
+  .gallery-details { padding: 1.2rem; background: var(--deep); text-align: center; border-top: 2px solid var(--gold); }
+  .gallery-details h3 { font-family: 'Cormorant Garamond', serif; color: var(--cream); font-size: 1.2rem; font-weight: 400; margin-bottom: 0.3rem; }
+  .gallery-details .price { color: var(--gold); font-size: 0.95rem; font-weight: 600; letter-spacing: 1px; }
+
+  /* ====== SERVICES ====== */
+  #services { background: var(--deep); text-align: center; }
+  #services .section-title { color: var(--cream); }
+  #services .section-tag { color: var(--gold); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5px; margin-top: 3rem; max-width: 1100px; margin-left: auto; margin-right: auto; border: 1px solid rgba(201,145,58,0.2); }
+  .service-card { background: rgba(255,249,242,0.03); padding: 2.5rem 2rem; border: 1px solid rgba(201,145,58,0.1); transition: background 0.4s; text-align: left; }
+  .service-card:hover { background: rgba(201,145,58,0.07); }
+  .service-icon { width: 44px; height: 44px; border: 1px solid rgba(201,145,58,0.4); display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; color: var(--gold); font-size: 1.2rem; }
+  .service-name { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 400; color: var(--cream); margin-bottom: 0.5rem; }
+  .service-price { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+  .service-desc { font-size: 0.8rem; line-height: 1.8; color: rgba(250,244,236,0.5); }
+  .service-features { list-style: none; margin-top: 1.2rem; }
+  .service-features li { font-size: 0.75rem; color: rgba(250,244,236,0.4); padding: 0.3rem 0; border-bottom: 1px solid rgba(201,145,58,0.08); }
+  .service-features li::before { content: '– '; color: var(--gold); }
+
+  /* ====== CONTACT ====== */
+  #contact { background: var(--cream); display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; max-width: 1100px; margin: 0 auto; }
+  .contact-info .section-title { margin-bottom: 0.5rem; }
+  .contact-tagline { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.1rem; color: var(--text-mid); line-height: 1.7; margin-bottom: 2.5rem; }
+  .contact-items { list-style: none; }
+  .contact-items li { display: flex; align-items: flex-start; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--border); font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--text-mid); }
+  .contact-items li .ci-icon { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); min-width: 60px; padding-top: 2px; }
+  
+  .contact-form { padding-top: 1rem; }
+  .form-group { margin-bottom: 1.2rem; text-align: left; }
+  .form-group label { display: block; font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem; font-weight: bold; }
+  .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 0.9rem 1rem; border: 1px solid var(--border); background: var(--warm-white); font-family: 'Josefin Sans', sans-serif; font-size: 0.85rem; color: var(--text-dark); outline: none; transition: border-color 0.3s; border-radius: 2px; }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--gold); }
+  .form-group textarea { height: 100px; resize: vertical; }
+  .form-submit { width: 100%; padding: 1rem; background: var(--maroon); color: var(--cream); border: none; cursor: pointer; font-family: 'Josefin Sans', sans-serif; font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; transition: background 0.3s; margin-top: 10px; }
+  .form-submit:hover { background: var(--deep); }
+
+  /* ====== FOOTER ====== */
+  footer { background: var(--deep); color: rgba(250,244,236,0.4); text-align: center; padding: 2.5rem; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; position: relative; }
+  footer span { color: var(--gold); }
+  .admin-link { color: rgba(250,244,236,0.3); text-decoration: none; font-size: 0.65rem; transition: 0.3s; display: inline-block; cursor: pointer; margin-top: 15px; padding: 5px 10px; border: 1px solid rgba(250,244,236,0.1); border-radius: 3px; }
+  .admin-link:hover { color: var(--gold); border-color: var(--gold); }
+  .whatsapp-float { position: fixed; bottom: 20px; right: 20px; background: #25D366; color: white; border-radius: 50px; padding: 12px 20px; font-weight: bold; text-decoration: none; box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 100; font-size: 0.8rem; letter-spacing: 0.1em; display: flex; align-items: center; gap: 8px; transition: 0.3s; }
+  .whatsapp-float:hover { background: #128C7E; transform: translateY(-3px); }
+
+  /* ====== ADMIN PANEL OVERLAY ====== */
+  #admin-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 9999; display: none; justify-content: center; align-items: flex-start; padding: 2rem; overflow-y: auto; }
+  .admin-box { background: var(--warm-white); padding: 2.5rem; border-radius: 4px; width: 100%; max-width: 600px; margin-top: 2rem; margin-bottom: 2rem; position: relative; border-top: 4px solid var(--maroon); text-align: left; }
+  .admin-box h2 { color: var(--maroon); margin-bottom: 1.5rem; text-align: center; font-family: 'Cormorant Garamond', serif; font-size: 2rem; }
+  .admin-box h3 { color: var(--text-mid); margin-bottom: 1rem; font-size: 1.2rem; margin-top: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+  .close-btn { position: absolute; top: 15px; right: 20px; font-size: 1.5rem; color: var(--maroon); cursor: pointer; background: none; border: none; font-weight: bold; }
+  .hidden { display: none !important; }
+  .manage-list { display: flex; flex-direction: column; gap: 10px; max-height: 250px; overflow-y: auto; padding-right: 5px; }
+  .manage-item { display: flex; justify-content: space-between; align-items: center; background: var(--cream); padding: 10px; border: 1px solid var(--border); border-radius: 4px; }
+  .manage-item img { width: 40px; height: 40px; object-fit: cover; border-radius: 4px; background: var(--maroon); }
+  .manage-info { flex: 1; margin-left: 10px; font-size: 0.85rem; color: var(--text-dark); font-weight: bold; }
+  .manage-price { color: var(--maroon); font-size: 0.8rem; margin-right: 15px; }
+  .btn-delete { background: #d9534f; color: white; border: none; padding: 6px 12px; border-radius: 3px; cursor: pointer; font-size: 0.7rem; text-transform: uppercase; font-weight: bold; }
+  .btn-delete:hover { background: #c9302c; }
+
+  /* ====== MOBILE ====== */
+  .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .hamburger { display: block; }
+    .nav-links { position: absolute; top: 100%; left: 0; width: 100%; background: var(--warm-white); flex-direction: column; text-align: center; padding: 2rem 0; gap: 1.5rem; border-bottom: 1px solid var(--border); clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); }
+    .nav-links.active { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+    section { padding: 4rem 1.5rem; }
+    #about, #contact { grid-template-columns: 1fr; gap: 3rem; }
+    .about-badge { right: 0; bottom: -1rem; }
+    .about-stats { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home" class="nav-logo">Nilam Das</a>
+  <div class="hamburger" onclick="toggleMenu()">☰</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Design Menu</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Book Now</a></li>
+  </ul>
+</nav>
+
+<section id="home" class="hero">
+  <div class="hero-pattern"></div>
+  <svg class="hero-mandala" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="200" cy="200" r="190" stroke="#C9913A" stroke-width="0.5"/>
+    <circle cx="200" cy="200" r="150" stroke="#C9913A" stroke-width="0.5"/>
+    <circle cx="200" cy="200" r="110" stroke="#C9913A" stroke-width="0.5"/>
+    <circle cx="200" cy="200" r="70" stroke="#C9913A" stroke-width="0.5"/>
+    <circle cx="200" cy="200" r="30" stroke="#C9913A" stroke-width="0.8"/>
+    <line x1="200" y1="10" x2="200" y2="390" stroke="#C9913A" stroke-width="0.4"/>
+    <line x1="10" y1="200" x2="390" y2="200" stroke="#C9913A" stroke-width="0.4"/>
+    <line x1="65" y1="65" x2="335" y2="335" stroke="#C9913A" stroke-width="0.4"/>
+    <line x1="335" y1="65" x2="65" y2="335" stroke="#C9913A" stroke-width="0.4"/>
+    <line x1="200" y1="10" x2="335" y2="200" stroke="#C9913A" stroke-width="0.3"/>
+    <line x1="335" y1="200" x2="200" y2="390" stroke="#C9913A" stroke-width="0.3"/>
+    <line x1="200" y1="390" x2="65" y2="200" stroke="#C9913A" stroke-width="0.3"/>
+    <line x1="65" y1="200" x2="200" y2="10" stroke="#C9913A" stroke-width="0.3"/>
+    <path d="M200,50 C230,80 230,120 200,150 C170,120 170,80 200,50Z" stroke="#C9913A" stroke-width="0.5" fill="none"/>
+    <path d="M200,250 C230,280 230,320 200,350 C170,320 170,280 200,250Z" stroke="#C9913A" stroke-width="0.5" fill="none"/>
+    <path d="M50,200 C80,170 120,170 150,200 C120,230 80,230 50,200Z" stroke="#C9913A" stroke-width="0.5" fill="none"/>
+    <path d="M250,200 C280,170 320,170 350,200 C320,230 280,230 250,200Z" stroke="#C9913A" stroke-width="0.5" fill="none"/>
+    <circle cx="200" cy="200" r="8" fill="#C9913A" opacity="0.5"/>
+  </svg>
+  <div class="hero-content fade-up">
+    <span class="hero-tag">✦ Mehendi Artist ✦</span>
+    <h1>Nilam <em>Das</em></h1>
+    <p class="hero-sub">Siliguri, West Bengal</p>
+    <div class="hero-divider"></div>
+    <p class="hero-desc">Where tradition meets artistry — crafting timeless henna designs<br>that tell your story on the canvas of your skin.</p>
+    <div class="btn-group">
+      <a href="#gallery" class="btn-primary">View Design Menu</a>
+      <a href="#contact" class="btn-outline">Book Now</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-visual fade-up">
+    <div class="about-frame">
+      <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="100" r="85" stroke="#C9913A" stroke-width="1"/>
+        <circle cx="100" cy="100" r="60" stroke="#C9913A" stroke-width="0.7"/>
+        <circle cx="100" cy="100" r="35" stroke="#C9913A" stroke-width="0.7"/>
+        <path d="M100,15 C120,50 120,75 100,100 C80,75 80,50 100,15Z" stroke="#C9913A" stroke-width="0.8" fill="none"/>
+        <path d="M100,185 C120,150 120,125 100,100 C80,125 80,150 100,185Z" stroke="#C9913A" stroke-width="0.8" fill="none"/>
+        <path d="M15,100 C50,80 75,80 100,100 C75,120 50,120 15,100Z" stroke="#C9913A" stroke-width="0.8" fill="none"/>
+        <path d="M185,100 C150,80 125,80 100,100 C125,120 150,120 185,100Z" stroke="#C9913A" stroke-width="0.8" fill="none"/>
+        <circle cx="100" cy="100" r="6" fill="#C9913A"/>
+      </svg>
+      <div class="about-badge">
+        <span>5+</span>
+        <small>Years of Art</small>
+      </div>
+    </div>
+  </div>
+  <div class="about-text fade-up">
+    <span class="section-tag">✦ About Me</span>
+    <h2 class="section-title">The Art of<br><em>Sacred Adornment</em></h2>
+    <p>My name is Nilam Das, and I am a passionate Mehendi artist based in Siliguri, West Bengal. Born and raised in this culturally rich corner of India, I grew up watching henna transform hands into living canvases of celebration and joy.</p>
+    <p>Every design I create is a conversation — between ancient tradition and modern elegance, between your story and my hands. From bridal ceremonies to festivals, I pour love, patience, and artistry into every stroke.</p>
+    <p>I specialize in bridal mehendi, Arabic patterns, Indo-western fusion, and intricate traditional designs. My work has adorned hundreds of brides, bringing good fortune and beauty to their most cherished moments.</p>
+    <div class="about-stats">
+      <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Happy Clients</span></div>
+      <div class="stat"><span class="stat-num">50+</span><span class="stat-label">Bridal Works</span></div>
+      <div class="stat"><span class="stat-num">5+</span><span class="stat-label">Years Exp.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="inner">
+    <span class="section-tag">✦ Our Menu</span>
+    <h2 class="section-title">Exclusive Studio Designs & Rates</h2>
+    <div class="gallery-grid" id="dynamic-gallery-container">
+        </div>
+  </div>
+</section>
+
+<section id="services">
+  <span class="section-tag">✦ Services & Pricing</span>
+  <h2 class="section-title">What I Offer</h2>
+  <div class="services-grid fade-up">
+    <div class="service-card">
+      <div class="service-icon">✦</div>
+      <div class="service-name">Bridal Mehendi</div>
+      <div class="service-price">Starting ₹2,500</div>
+      <p class="service-desc">Exquisite full-coverage bridal designs — the most beautiful adornment for your wedding day.</p>
+      <ul class="service-features"><li>Full hands & feet</li><li>Personalized motifs</li><li>3–5 hours session</li></ul>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">◈</div>
+      <div class="service-name">Arabic Design</div>
+      <div class="service-price">Starting ₹500</div>
+      <p class="service-desc">Bold, flowing floral and geometric Arabic patterns — elegant and modern.</p>
+      <ul class="service-features"><li>Single or both hands</li><li>45–90 min session</li><li>Festive & casual occasions</li></ul>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">❋</div>
+      <div class="service-name">Traditional Mehendi</div>
+      <div class="service-price">Starting ₹800</div>
+      <p class="service-desc">Classic intricate patterns rooted in Bengali and Indian tradition — timeless beauty.</p>
+      <ul class="service-features"><li>Both hands, wrist to elbow</li><li>Festive & puja occasions</li><li>1.5–3 hour session</li></ul>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">◇</div>
+      <div class="service-name">Party / Event</div>
+      <div class="service-price">₹300 per person</div>
+      <p class="service-desc">Quick, beautiful designs for parties, sangeet nights, or group celebrations.</p>
+      <ul class="service-features"><li>Simple to medium designs</li><li>10–20 min per person</li><li>Min. 5 people (group rate)</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-info fade-up">
+    <span class="section-tag">✦ Get in Touch</span>
+    <h2 class="section-title">Book Your<br>Special Day</h2>
+    <p class="contact-tagline">Ready to make your celebration unforgettable?<br>Reach out and let's create something beautiful together.</p>
+    <ul class="contact-items">
+      <li><span class="ci-icon">Phone</span><span>+91 9332398445</span></li>
+      <li><span class="ci-icon">Location</span><span>Siliguri, West Bengal – 734003</span></li>
+      <li><span class="ci-icon">Hours</span><span>Mon – Sun &nbsp;|&nbsp; 9:00 AM – 8:00 PM</span></li>
+      <li><span class="ci-icon">Booking</span><span>Advance booking recommended for bridal mehendi</span></li>
+    </ul>
+  </div>
+
+  <div class="contact-form fade-up">
+    <form action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+      
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" name="name" placeholder="Enter your name" required>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" name="phone" placeholder="+91 XXXXX XXXXX" required>
+      </div>
+      
+      <div class="form-group">
+        <label>Service & Rate Menu</label>
+        <select name="service_selected" required>
+          <option value="" disabled selected>Kripya Service Select Karein...</option>
+          <option value="Bridal (₹2500+)">Bridal Mehendi - Starting ₹2,500</option>
+          <option value="Arabic (₹500+)">Arabic Design - Starting ₹500</option>
+          <option value="Traditional (₹800+)">Traditional Mehendi - Starting ₹800</option>
+          <option value="Party (₹300/person)">Party / Event - ₹300 per person</option>
+          <option value="Custom Design">Custom Design (Jaisa Gallery/Menu me dekha)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Event Date</label>
+        <input type="date" name="date" required>
+      </div>
+
+      <div class="form-group">
+        <label>Aapko kya karvana hai? (Details bharein)</label>
+        <textarea name="requirements" placeholder="Example: Mujhe dono hathon mein full bridal design chahiye aur pairo mein medium design. Rate menu mein se 'Royal Bridal' pasand aaya hai..." required></textarea>
+      </div>
+
+      <button type="submit" class="form-submit">Send Booking Request</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>Crafted with ❤ for <span>Nilam Das</span> · Mehendi Artist · Siliguri, West Bengal</p>
+  <p style="margin-top:0.5rem; font-size:0.6rem; opacity:0.5;">© <span id="currentYear"></span> All Rights Reserved</p>
+  <a class="admin-link" onclick="openAdmin()">Admin Panel Login</a>
+</footer>
+
+<a href="https://wa.me/919332398445" class="whatsapp-float" target="_blank">✦ Chat on WhatsApp</a>
+
+<div id="admin-overlay">
+  <div class="admin-box" id="login-box">
+    <button class="close-btn" onclick="closeAdmin()">×</button>
+    <h2>Admin Login</h2>
+    <div class="form-group">
+        <label>Admin ID</label>
+        <input type="text" id="login-id" placeholder="Enter ID">
+    </div>
+    <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="login-pass" placeholder="Enter Password">
+    </div>
+    <button class="form-submit" onclick="adminLogin()">Login</button>
+  </div>
+
+  <div class="admin-box hidden" id="dashboard-box">
+    <button class="close-btn" onclick="closeAdmin()">×</button>
+    <h2>Studio Dashboard</h2>
+    
+    <div>
+        <h3>Add New Design to Gallery</h3>
+        <div class="form-group">
+            <label>Image Direct Link (Drive/Web URL)</label>
+            <input type="text" id="img-url" placeholder="https://images.unsplash.com/...">
+        </div>
+        <div class="form-group">
+            <label>Design Title</label>
+            <input type="text" id="img-title" placeholder="e.g. Royal Bridal">
+        </div>
+        <div class="form-group">
+            <label>Price / Rate (₹ 200 - 5000)</label>
+            <input type="number" id="img-price" placeholder="e.g. 2500" min="200" max="5000">
+        </div>
+        <button class="form-submit" style="background: var(--gold); color: var(--deep);" onclick="addGalleryImage()">Upload to Gallery</button>
+    </div>
+
+    <div>
+        <h3>Manage & Delete Designs</h3>
+        <div class="manage-list" id="admin-manage-list"></div>
+    </div>
+
+    <div>
+        <h3>Change Login Details</h3>
+        <div class="form-group"><label>New ID</label><input type="text" id="new-id"></div>
+        <div class="form-group"><label>New Password</label><input type="password" id="new-pass"></div>
+        <button class="form-submit" onclick="updateCredentials()">Update Password</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // UI Basics
+  function toggleMenu() { document.getElementById('navLinks').classList.toggle('active'); }
+  document.getElementById('currentYear').textContent = new Date().getFullYear();
+  
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => { if (entry.isIntersecting) { setTimeout(() => entry.target.classList.add('visible'), i * 100); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // --- DATABASE INITIALIZATION ---
+  if(!localStorage.getItem('adminId')) {
+      localStorage.setItem('adminId', '7872');
+      localStorage.setItem('adminPass', '420455');
+  }
+
+  // Fallback setup initialization
+  function getGalleryData() {
+      const saved = localStorage.getItem('galleryImages_v2');
+      if (saved) return JSON.parse(saved);
+
+      // Default mapping with precise file naming conventions
+      const defaultData = [
+          { url: 'download (3).jpg', title: 'Elegant Intricate Checkered Design', price: '1200' },
+          { url: 'simple mahndi design.jpg', title: 'Graceful Floral Arabic Bail', price: '600' },
+          { url: 'download (2).jpg', title: 'Traditional Leafy Mandala Motif', price: '850' },
+          { url: 'download (1).jpg', title: 'Royal Full Bridal Royal Patterns', price: '3500' },
+          { url: 'download.jpg', title: 'Elegant Single Hand Peacock Design', price: '1500' },
+          { url: 'Best Mehndi Design.jpg', title: 'Premium Circular Peacock Pattern', price: '1800' }
+      ];
+      localStorage.setItem('galleryImages_v2', JSON.stringify(defaultData));
+      return defaultData;
+  }
+
+  // --- RENDER GALLERY ON MAIN WEBSITE ---
+  function renderPublicGallery() {
+      const container = document.getElementById('dynamic-gallery-container');
+      const images = getGalleryData();
+      container.innerHTML = '';
+      
+      images.forEach((img, i) => {
+          container.innerHTML += `
+            <div class="gallery-item fade-up visible">
+              <div class="gallery-thumb">
+                <img src="${img.url}" alt="${img.title}" onerror="this.parentElement.querySelector('.fallback-text').style.display='flex'; this.style.display='none';">
+                <div class="fallback-text" style="display:none; width: 100%; height: 100%; align-items:center; justify-content:center; flex-direction:column; background:#3D0B15; color:#E8C07A; font-family:'Cormorant Garamond',serif; padding:1.5rem; text-align:center; box-sizing:border-box; border:1px dashed var(--gold);">
+                   <span style="font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase;">Design ${i+1}</span>
+                   <br><span style="font-size:1.1rem; font-style:italic;">"${img.url}"</span>
+                   <p style="font-size:0.65rem; opacity:0.6; margin-top:8px;">Kripya check karein file isi html ke saath folder mein 'exact name' se hai ya nahi.</p>
+                </div>
+              </div>
+              <div class="gallery-details">
+                <h3>${img.title}</h3>
+                <div class="price">Rate: ₹${img.price}</div>
+              </div>
+            </div>`;
+      });
+  }
+  
+  renderPublicGallery();
+
+  // --- ADMIN PANEL FUNCTIONS ---
+  function openAdmin() { document.getElementById('admin-overlay').style.display = 'flex'; }
+  function closeAdmin() { document.getElementById('admin-overlay').style.display = 'none'; }
+
+  function adminLogin() {
+      const id = document.getElementById('login-id').value;
+      const pass = document.getElementById('login-pass').value;
+      if(id === localStorage.getItem('adminId') && pass === localStorage.getItem('adminPass')) {
+          document.getElementById('login-box').classList.add('hidden');
+          document.getElementById('dashboard-box').classList.remove('hidden');
+          renderAdminManageList(); 
+      } else {
+          alert("Galat ID ya Password!");
+      }
+  }
+
+  function renderAdminManageList() {
+      const container = document.getElementById('admin-manage-list');
+      const images = getGalleryData();
+      container.innerHTML = '';
+      
+      images.forEach((img, index) => {
+          container.innerHTML += `
+            <div class="manage-item">
+               <img src="${img.url}" alt="thumb" onerror="this.style.display='none';">
+               <div class="manage-info">${img.title} <small style="display:block; font-weight:normal; opacity:0.6;">(${img.url})</small></div>
+               <div class="manage-price">₹${img.price}</div>
+               <button class="btn-delete" onclick="deleteImage(${index})">Delete</button>
+            </div>`;
+      });
+  }
+
+  function deleteImage(index) {
+      if(confirm("Kya aap sach mein is design ko hatana chahte hain?")) {
+          let images = getGalleryData();
+          images.splice(index, 1);
+          localStorage.setItem('galleryImages_v2', JSON.stringify(images));
+          renderAdminManageList();
+          renderPublicGallery();
+      }
+  }
+
+  function addGalleryImage() {
+      const url = document.getElementById('img-url').value;
+      const title = document.getElementById('img-title').value;
+      const price = document.getElementById('img-price').value;
+      
+      if(url && title && price) {
+          if(price < 200 || price > 5000) {
+              alert("Kripya rate ₹200 se ₹5000 ke beech rakhein.");
+              return;
+          }
+          const images = getGalleryData();
+          images.unshift({url: url, title: title, price: price});
+          localStorage.setItem('galleryImages_v2', JSON.stringify(images));
+          
+          alert("Naya Design add ho gaya!");
+          document.getElementById('img-url').value = '';
+          document.getElementById('img-title').value = '';
+          document.getElementById('img-price').value = '';
+          
+          renderAdminManageList();
+          renderPublicGallery(); 
+      } else {
+          alert("Kripya saari details bharein.");
+      }
+  }
+
+  function updateCredentials() {
+      const newId = document.getElementById('new-id').value;
+      const newPass = document.getElementById('new-pass').value;
+      if(newId && newPass) {
+          localStorage.setItem('adminId', newId);
+          localStorage.setItem('adminPass', newPass);
+          alert("Login details update ho gayi hain!");
+          document.getElementById('new-id').value = '';
+          document.getElementById('new-pass').value = '';
+      } else {
+          alert("Dono fields bharna zaroori hai.");
+      }
+  }
+</script>
+
+</body>
+</html>
